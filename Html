@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>E-Commerce App</title>
+    <style>
+        body{
+            font-family: Arial, sans-serif;
+            margin:20px;
+        }
+
+        h1{
+            text-align:center;
+        }
+
+        .container{
+            display:flex;
+            gap:30px;
+        }
+
+        .products,.cart{
+            flex:1;
+            border:1px solid #ccc;
+            padding:15px;
+            border-radius:10px;
+        }
+
+        .product{
+            border-bottom:1px solid #ddd;
+            padding:10px;
+        }
+
+        button{
+            background:#007bff;
+            color:white;
+            border:none;
+            padding:8px 15px;
+            cursor:pointer;
+            border-radius:5px;
+        }
+
+        button:hover{
+            background:#0056b3;
+        }
+    </style>
+</head>
+<body>
+
+<h1>E-Commerce Web Application</h1>
+
+<div class="container">
+
+    <div class="products">
+        <h2>Products</h2>
+
+        <div class="product">
+            <h3>Laptop</h3>
+            <p>Price: ₹50000</p>
+            <button onclick="addToCart('Laptop',50000)">
+                Add to Cart
+            </button>
+        </div>
+
+        <div class="product">
+            <h3>Mobile</h3>
+            <p>Price: ₹20000</p>
+            <button onclick="addToCart('Mobile',20000)">
+                Add to Cart
+            </button>
+        </div>
+
+        <div class="product">
+            <h3>Headphone</h3>
+            <p>Price: ₹3000</p>
+            <button onclick="addToCart('Headphone',3000)">
+                Add to Cart
+            </button>
+        </div>
+    </div>
+
+    <div class="cart">
+        <h2>Cart</h2>
+
+        <ul id="cartItems"></ul>
+
+        <h3>Total: ₹<span id="total">0</span></h3>
+
+        <button onclick="checkout()">
+            Checkout
+        </button>
+    </div>
+
+</div>
+
+<script>
+    let total = 0;
+
+    function addToCart(name, price)
+    {
+        let li = document.createElement("li");
+        li.textContent = name + " - ₹" + price;
+
+        document.getElementById("cartItems").appendChild(li);
+
+        total += price;
+
+        document.getElementById("total").innerText = total;
+    }
+
+    function checkout()
+    {
+        alert("Order Placed Successfully!\nTotal Amount: ₹" + total);
+
+        document.getElementById("cartItems").innerHTML = "";
+        total = 0;
+        document.getElementById("total").innerText = total;
+    }
+</script>
+
+</body>
+</html>
